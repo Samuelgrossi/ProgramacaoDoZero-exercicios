@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Pessoas</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+
+            <h1>Pessoas</h1>
+
+            
+            <label for="txtQtdePessoas">Informe a quantidade de pessoas:</label>            
+            <input type="number" id="txtQtdePessoas">
+
+            <label for="txtName">Informe o nome da pessoa:</label>
+            <input type="text" id="txtNome">
+
+            <label for="txtIdade">Informe a idade da pessoa</label>
+            <input type="number" id="txtIdade">
+
+            <button onclick="botao_click()">Armazenar</button>
+
+        </div>
+    </div>
+
+    <script>
+
+        var nomes = []; // vetores
+        var idades = []; // vetores
+
+        function botao_click() {
+
+            var txtQtdePessoas = document.getElementById("txtQtdePessoas");
+            var txtNome = document.getElementById("txtNome");
+            var txtIdade = document.getElementById("txtIdade");
+
+            var qtdePessoas = parseInt(txtQtdePessoas.value); // valor numerico precisa converter
+            if (nomes.length < qtdePessoas) {
+                var nome = txtNome.value; // o nome eh texto entao nao precisa converter pra nada
+                var idade = parseInt(txtIdade.value); // valor numerico precisa converter
+
+                nomes.push(nome);
+                idades.push(idade);
+
+                txtIdade.value = "";
+                txtNome.value = "";
+
+                txtNome.focus();
+            }
+
+            if (nomes.length == qtdePessoas) {
+                var maiorIdade;
+                var posicaoMaiorIdade;
+
+                for (var i = 0; i < idades.length; i++) {
+                    var idade = idades[i];
+
+                    if (maiorIdade == undefined || idade > maiorIdade) {
+                        maiorIdade = idade;
+                        posicaoMaiorIdade = i;
+                    }
+                    
+                }
+
+                var nomePessoaMaisVelha = nomes[posicaoMaiorIdade];
+
+                alert("A pessoa mais velha e: " + nomePessoaMaisVelha);
+
+                txtIdade.value = ""; // limpar a caixa de texto
+                txtNome.value = ""; // limpar a caixa de texto
+                txtQtdePessoas = "";
+
+                nomes = []; // reiniciar outro ARRAY
+                idades = []; // reiniciar outro ARRAY
+            }
+        }
+
+    </script>
+
+</body>
+</html>

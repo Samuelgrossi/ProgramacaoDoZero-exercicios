@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Valor Gasto</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+
+            <h1>Valor gasto</h1>
+
+            <p>Calcule quanto voce gastou na viagem</p>
+
+            <label for="box1">Quantos KM voce andou?</label>
+            <input type="number" id="box1">
+
+            <label for="box2">Qual o valor da do combustivel?</label>
+            <input type="number" id="box2">
+
+            <label for="box3">Quantos KM seu carro faz com 1 litro?</label>
+            <input type="text" id="box3">
+
+            <button onclick="botao_click()">calcular</button>
+
+        </div>
+    </div>
+
+    <script>
+
+
+
+        function botao_click() {
+
+            var box1valor = parseFloat(document.getElementById("box1").value);
+            var box2valor = parseFloat(document.getElementById("box2").value);
+            var box3valor = parseFloat(document.getElementById("box3").value);
+
+            var soma = (box1valor * box2valor) / box3valor;
+
+            alert("Voce gastou £" + soma);
+        }
+
+    </script>
+
+</body>
+</html>

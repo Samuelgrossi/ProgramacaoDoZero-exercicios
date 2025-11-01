@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Exibir valores ngativos</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+
+            <h1>Exibir valores negativos</h1>
+
+            
+            <label for="txtQtdNumeros">Informe a quantidade de numeros:</label>
+            
+            <input type="number" id="txtQtdNumeros">
+
+            <label for ="txtNumero">Informe cada numero:</label>
+
+            <input type="number" id="txtNumero" />            
+
+
+            <button onclick="botao_click()">Armazenar</button>
+
+        </div>
+    </div>
+
+    <script>
+
+        var numeros = [];
+        var numeroNegativos = [];
+                
+        function botao_click() {
+
+            var txtQtdNumeros = document.getElementById("txtQtdNumeros");
+            var txtNumero = document.getElementById("txtNumero");
+
+            var qtdNumeros = parseInt(txtQtdNumeros.value);
+
+            if (numeros.length < qtdNumeros) {
+                var numero = parseInt(txtNumero.value);
+
+                numeros.push(numero); // adiciona no ARRAY numeros
+
+                txtNumero.value = ""; // limpa a caixa de numeros
+                txtNumero.focus(); // limpa a caixa de numeros
+            }
+
+            if (numeros.length == qtdNumeros) {
+
+                for (var i = 0; i < numeros.length; i++) {
+                    var numero = numeros[i];
+
+                    if (numero < 0) {
+                        numeroNegativos.push(numero); // adiciona no ARRAY numerosNegativos
+                    }
+                }
+                alert("Os numeros negativos sao: " + numeroNegativos.toString());
+
+                numeros = []; // limpa o ARRAY de numeros
+                numeroNegativos = []; // limpa o ARRAY de numeroNegativos
+                txtNumero.value = ""; // limpa a caixa de texto
+                txtQtdNumeros.value = ""; // limpa a caixa de texto
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

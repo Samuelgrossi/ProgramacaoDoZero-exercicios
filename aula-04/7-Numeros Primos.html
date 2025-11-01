@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Numeors Primos</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+
+            <h1>Numeros PRIMOS</h1>
+
+            <p>Digite o numero abaixo</p>
+
+            <label for="txt1">Digite o numero:</label>
+            
+            <input type="text" id="txtFinal">
+
+            <button onclick="calcular_click()">Exibir Primos!</button>
+
+        </div>
+    </div>
+
+    <script>
+        function calcular_click() {
+
+            var textoFinal = document.getElementById("txtFinal").value;
+
+            var final = parseInt(textoFinal);
+
+            var mensagem = "Os numeros primos sao: \r";
+
+            for (var i = 2; i <= final; i++) {
+                var primo = true;
+
+                var numero = i;
+
+                for (var j = 2; j < numero; j++) {
+                    var resto = numero % j;
+
+                    if (resto == 0) {
+                        primo = false;
+                    }
+                }
+                if (primo) {
+                    mensagem += numero + "\r";
+                }            
+            }
+            alert(mensagem);
+        }       
+
+    </script>
+
+</body>
+</html>

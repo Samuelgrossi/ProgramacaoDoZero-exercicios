@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Troco</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+
+            <h1>Supermencados Tosco</h1>
+
+            <h2>Troco</h2>
+
+            <label for="preco">Digite o preco unitario do produto:</label>            
+            <input type="number" id="preco1">
+
+            <label for="qtd">Digite a quantidade de unidades compradas:</label>
+            <input type="number" id="qtd1">
+
+            <label for="pgto">Digite o valor pago pelo cliente: R$</label>
+            <input type="number" id="pgto1">
+
+            <button onclick="botao_click()">Calcular</button>
+
+        </div>
+    </div>
+
+    <script>
+
+        function botao_click() {
+            //você irá programar aqui!
+            var precoUnitario = document.getElementById("preco1").value;
+            var preco = parseFloat(precoUnitario);
+
+            var qtdUnidade = document.getElementById("qtd1").value;
+            var compras = parseFloat(qtdUnidade);
+
+            var pgtoCliente = document.getElementById("pgto1").value;
+            var cliente = parseFloat(pgtoCliente);
+
+            var total = preco * compras;
+            var totalDecimal = total.toFixed(2);
+            var calculo = cliente - totalDecimal;
+            var valorDecimal = calculo.toFixed(2);
+
+            var troco = "O valor total da compra e' de " + totalDecimal + " e o troco do cliente e' de R$ " + valorDecimal + ".";
+            
+            alert(troco);
+
+        }
+
+    </script>
+
+</body>
+</html>

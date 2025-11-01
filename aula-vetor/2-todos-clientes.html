@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Todos os clientes</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+
+            <h1>Todos os clientes</h1>
+
+            
+            <button onclick="botao_click()">Exibir</button>
+
+        </div>
+    </div>
+
+    <script>
+
+        var clientes = ["Samuel", "Gislene", "Davi",
+            "Alice"];
+        function botao_click() {
+
+            for (var i = 0; i < clientes.length; i++) {
+
+                var cliente = clientes[i];
+
+                alert(cliente);
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

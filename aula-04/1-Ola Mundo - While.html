@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Ola Mundo - While</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+
+            <h1>Ola Mundo While</h1>
+
+            <p>Degite aqui quantas vezes</p>
+
+            <label for="txt1">Quantidade de vezes:</label>
+            
+            <input type="number" id="txtQuantidadeVezes">
+
+            <button onclick="botao_click()">Clique aqui!</button>
+
+        </div>
+    </div>
+
+    <script>
+
+        function botao_click() {
+
+            var quantidadeVezes = document.getElementById("txtQuantidadeVezes").value;
+            var vezes = parseInt(quantidadeVezes);
+
+            while (vezes > 0) {
+                alert("Ola Mundo!");
+
+                vezes = vezes - 1; // isso aqui quebra o laco infinito
+            }
+            
+        }
+
+    </script>
+
+</body>
+</html>

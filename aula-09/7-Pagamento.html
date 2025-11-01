@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Pagamento</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+
+            <h1>Pagamento</h1>            
+
+            <label for="nome">Digite o nome completo do funcionario:</label>            
+            <input type="text" id="funcionario">
+            
+            <label for="valor">Digite o valor que ele recebe por hora:</label>
+            <input type="number" id="hora">
+
+            <label for="horasTrabalhada">Quantidade de horas trabalhadas no mes:</label>
+            <input type="number" id="horasMes">
+
+
+            <button onclick="botao_click()">Calcular</button>
+
+        </div>
+    </div>
+
+    <script>
+
+        function botao_click() {
+            var box1 = document.getElementById("funcionario").value;
+            
+            var box2 = document.getElementById("hora").value;
+            var boxHora = parseFloat(box2);
+
+            var box3 = document.getElementById("horasMes").value;
+            var boxMes = parseInt(box3);
+
+            var total = boxHora * boxMes;
+            var totalDecimal = total.toFixed(2);
+
+            var msg = "O funcionario " + box1 + " vai receber este mes R$ " + totalDecimal + ".";
+            alert(msg);
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Boa noite</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+
+            <h1>Boa noite</h1>
+
+            <p>Clique para dar boa noite!.</p>
+
+            <label for="caixaTexto">Digite o horario:</label>            
+            <input type="number" id="hora">
+
+            <button onclick="botao_click()">Dizer boa noite</button>
+
+        </div>
+    </div>
+
+    <script>
+
+        function botao_click() {
+
+            var boaNoite = document.getElementById("hora").value;
+            var horaNumerico = parseFloat(boaNoite);
+
+            if (horaNumerico >= 18) {
+                alert("Boa Noite!");
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

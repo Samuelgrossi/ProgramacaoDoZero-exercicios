@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Ola Mundo "for" decrement</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+
+            <h1>Ola Mundo "for" decrement</h1>
+
+            <p>Digite aqui a qunatidade desejada</p>
+
+            <label for="txt1">Digite o valor abaixo:</label>
+            
+            <input type="text" id="txtQuantidade">
+
+            <button onclick="botao_click()">Clique aqui!</button>
+
+        </div>
+    </div>
+
+    <script>
+
+        function botao_click() {
+
+            var quantidadeDigitada = document.getElementById("txtQuantidade").value;
+            var txtQuantidade = parseInt(quantidadeDigitada);
+
+            for (var i = txtQuantidade; i >= 1; i--) {
+                alert("Ola Mundo! " + i);
+            }
+        }
+
+    </script>
+
+</body>
+</html>

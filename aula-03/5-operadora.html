@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Operadora</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+
+            <h1>Operadora</h1>
+
+            <p>Digite o seu conumo:</p>
+
+            <label for="txt1">Consumo:</label>
+            
+            <input type="number" id="minutosConsumidos">
+
+            <button onclick="botao_click()">Calcular</button>
+
+        </div>
+    </div>
+<!-- -->
+    <script>
+
+        function botao_click() {
+                        
+            var minutosConusmidostexto = document.getElementById("minutosConsumidos").value; // coleta o Id
+            var minutosConsumidos = parseFloat(minutosConusmidostexto); // transforma o numero digitado em decimal
+
+            var minutosPlano = 100; // variavel criada para armazenar o valor do plano
+            var valorPlano = 50; // variavel criada para armazenar o valor do plano
+            var minutosExcedentes = 2; // variavel criada para armazenar o valor do excedente
+
+            var valorTotal; // variavel vazia para armazenar o calculo
+
+            if (minutosConsumidos > minutosPlano) {
+                var valorMinutosExcedentes = minutosConsumidos - minutosPlano; // se o valor digitado for maior que 100 ele sera calculado abaixo como excedente
+                var valorExcedente = minutosExcedentes * valorMinutosExcedentes; // calcula o valor excedente do valor acima + os R$ 2.00 de multa.
+
+                valorTotal = valorPlano + valorExcedente; // soma o valor do plano com o do plano + o valor calculado od excedente
+
+            } else {
+                valorTotal = valorPlano; // calcula o valor do plano de 0 a 100
+            }
+
+            alert("O valor da fatura foi R$: " + valorTotal);
+        }
+
+    </script>
+
+</body>
+</html>

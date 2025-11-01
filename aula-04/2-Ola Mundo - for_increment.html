@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Ola MUndo "for" increment</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+
+            <h1>Ola MUndo "for" increment</h1>
+
+            <p>Digite a quantidade de vezes</p>
+
+            <label for="txt1">Digite a quntidade:</label>
+            
+            <input type="number" id="txtQuantidade">
+
+            <button onclick="botao_click()">Clique para ver!</button>
+
+        </div>
+    </div>
+
+    <script>
+
+        function botao_click() {
+
+            var quantidadeVezes = document.getElementById("txtQuantidade").value;
+            var quantidade = parseInt(quantidadeVezes);
+
+            for (var i = 1; i <= quantidade; i++) {   // o 'i' comeca do numero 1 para contar de 1 ate o numero digitado
+                alert("Ola Mundo! " + i); // esse + i - mostra o numero na tela
+            }
+        }
+    </script>
+
+</body>
+</html>

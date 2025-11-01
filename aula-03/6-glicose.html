@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Glicose</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+
+            <h1>Glicose</h1>
+
+
+            <label for="txt1">Digite a quantidade de glicose no sangue:</label>
+            
+            <input type="number" id="qtdGlicose">
+
+            <button onclick="botao_click()">Caulcular</button>
+
+        </div>
+    </div>
+
+    <script>
+
+        function botao_click() {
+
+            var glicose = document.getElementById("qtdGlicose").value;
+            var qtdGlicose = parseFloat(glicose);
+
+            if (qtdGlicose >= 140) {
+                alert("Voce pode estar com Diabetes.");
+            } else if (qtdGlicose > 100 && qtdGlicose < 140) {
+                alert("Sua glicose esta com um valor elevado!");
+            } else if (qtdGlicose <= 100) {
+                alert("Sua glicose esta normal!");
+            }
+        }
+    </script>
+
+</body>
+</html>

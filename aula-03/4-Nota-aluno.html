@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Nota Aluno</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+
+            <h1>Nota do Aluno</h1>
+
+            <p>Digite as notas abaixo</p>
+
+            <label for="txt1">Nota primeiro semestre:</label>
+            <input type="text" id="semestre1">
+
+            <label for="txt1">Nota segundo semestre:</label>
+            <input type="text" id="semestre2">
+
+            <button onclick="botao_click()">Calcular</button>
+
+        </div>
+    </div>
+
+    <script>
+
+        function botao_click() {
+
+            var primeiroSemestre = document.getElementById("semestre1").value;
+            var segundoSemestre = document.getElementById("semestre2").value;
+
+            var box1 = parseFloat(primeiroSemestre);
+            var box2 = parseFloat(segundoSemestre);
+
+            var soma = box1 + box2;
+            var notaFinal = soma / 2;
+
+            if (notaFinal > 6) {
+                alert("Sua nota final foi: " + notaFinal + " voce foi REPROVADO.");
+            } else {
+                alert("Sua nota final foi: " + notaFinal + " voce foi APROVADO.");
+            }
+        }
+        
+
+    </script>
+
+</body>
+</html>

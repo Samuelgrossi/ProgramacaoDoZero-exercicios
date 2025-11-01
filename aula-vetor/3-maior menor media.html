@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Maior, Menor e Media</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+
+            <h1>Maio, Menor e Media</h1>
+            
+            <label for="txtQuantidadeNumeros">Digite a quantidade de numeros:</label>            
+            <input type="number" id="txtQuantidadeNumeros">
+
+            <label for="txtNumero">Digite o numero</label>
+            <input type="number" id="txtNumero" />
+
+            <button onclick="botao_click()">Armazenar</button>
+
+        </div>
+    </div>
+
+    <script>
+
+        var numeros = [];  // ARRAY para guardar numeros - variavel para quardar valores
+
+        function botao_click() {
+
+            var qtdNumeros = parseInt(document.getElementById("txtQuantidadeNumeros").value);
+
+            if (numeros.length < qtdNumeros) {
+                var numeroDigitado = parseInt(document.getElementById("txtNumero").value);
+
+                numeros.push(numeroDigitado); // adiciona no ARRAY numeros
+
+                document.getElementById("txtNumero").value = ""; // esvaziar a caixa de texto
+                document.getElementById("txtNumero").focus(); // esvaziar a caixa de texto
+
+                alert(numeros.toString()); // codigo pessoal
+            }
+            
+            if (numeros.length == qtdNumeros) {
+
+                var maiorNumero; // nao colocar '0' pq vc nao quer um vavlor definido, mas tem que usar o 'UNDEFINED' abaixo
+                var menorNumero; // nao colocar '0' pq vc nao quer um valor definido, mas tem que usar o 'UNDEFINED' abaixo
+                var soma = 0; // soma pode colocar '0'.
+                var media;
+
+                for (var i = 0; i < numeros.length; i++) {
+
+                    var numero = numeros[i];
+
+                    if (maiorNumero == undefined || numero > maiorNumero) {
+                        maiorNumero = numero;
+                    }
+                    if (menorNumero == undefined || numero < menorNumero) {
+                        menorNumero = numero;
+                    }
+
+                    soma = soma + numero;
+                }
+
+                media = soma / numeros.length; // o 'length' aki sempre indica a quantidade de numeros digitados.
+
+                alert("O maior numero: " + maiorNumero + ". E o menor numero: " + menorNumero + ". A media: " + media);
+
+                numeros = []; // apaga a caixa de texto
+
+                document.getElementById("txtQuantidadeNumeros").value = ""; // apaga a caixa de txto
+            }            
+        }
+
+    </script>
+
+</body>
+</html>
